@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1f16" />
+  <meta name="description" content="Free cricket fantasy team picker for fun. Pick an XI with common fantasy rules, choose captain and vice-captain, download a team image." />
+  <title>Cricket Fantasy Team Picker</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Cricket Fantasy Team Picker</h1>
+      <p class="tagline">Free tool for fans &middot; <span>@cricketpulseai</span></p>
+    </div>
+  </header>
+
+  <div class="summary" aria-live="polite">
+    <div class="summary-in">
+      <div class="sum-row"><span>Players <b id="sCount">0/11</b></span><span>Credits <b id="sCred">0/100</b></span></div>
+      <div class="bar"><i id="sBar"></i></div>
+      <div class="sum-row"><span id="sRoles"></span><span id="sTeams"></span></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="card" aria-label="Choose teams">
+      <h2>1. Choose two teams <small>(squads are fan lists &ndash; edit anything)</small></h2>
+      <div class="pick-teams">
+        <select id="teamSelA" aria-label="Team A"></select>
+        <select id="teamSelB" aria-label="Team B"></select>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Pick players">
+      <h2>2. Pick your XI <small>tap a name to add or remove</small></h2>
+      <div class="tabs" id="tabs" role="group" aria-label="Which squad"></div>
+      <input type="text" id="search" placeholder="Search player" autocomplete="off" aria-label="Search player" />
+      <div class="chips" id="chips" role="group" aria-label="Filter by role"></div>
+      <div class="roster" id="roster"></div>
+      <div class="note">Role &amp; credits are editable on each row. Rules: 1&ndash;4 WK, 3&ndash;6 BAT, 1&ndash;4 AR, 3&ndash;6 BOWL, max 7 from one team, 100 credits.</div>
+      <div class="addrow">
+        <input type="text" id="addName" maxlength="30" placeholder="Add player to this squad" autocomplete="off" aria-label="New player name" />
+        <select id="addRole" aria-label="New player role"><option>WK</option><option selected>BAT</option><option>AR</option><option>BOWL</option></select>
+        <input type="number" id="addCr" inputmode="decimal" step="0.5" min="4" max="12" value="8" aria-label="New player credits" />
+      </div>
+      <div class="btnrow">
+        <button type="button" class="btn secondary small" id="addBtn">Add player</button>
+        <button type="button" class="btn secondary small" id="resetBtn">Reset this squad</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Your XI">
+      <h2>3. Captain &amp; vice-captain <small>C = 2&times; &middot; VC = 1.5&times;</small></h2>
+      <div class="btnrow">
+        <button type="button" class="btn secondary" id="autoBtn">Auto-pick balanced team</button>
+        <button type="button" class="btn secondary" id="clearBtn">Clear team</button>
+      </div>
+      <div class="xi" id="xi"></div>
+      <div class="issues" id="issues"></div>
+    </section>
+
+    <section class="card" aria-label="Team image">
+      <h2>4. Your team image</h2>
+      <canvas id="fantasy" width="1080" height="1350" role="img" aria-label="Fantasy team image preview"></canvas>
+      <label class="toggle">
+        <input type="checkbox" id="watermark" checked />
+        <span>Add @cricketpulseai watermark</span>
+      </label>
+      <button type="button" class="btn primary" id="downloadBtn">Download team as image</button>
+      <p class="hint">Saves a 1080&times;1350 PNG you can post to Instagram.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer">For fun only. Not affiliated with any fantasy app. No betting.</p>
+    <nav class="more-tools" aria-label="More cricket tools">
+      <p class="more-title">More cricket tools</p>
+      <a href="https://gunu99.github.io/cricket-meme-maker/">Cricket Meme Maker</a>
+      <a href="https://gunu99.github.io/cricket-fantasy-picker/" aria-current="page">Fantasy Team Picker</a>
+      <a href="https://gunu99.github.io/cricket-scorecard-poster/">Scorecard Poster Maker</a>
+    </nav>
+    <p>Player names only: no photos or official logos. Squads are approximate fan lists and may be out of date. Built for Kishore &middot; @cricketpulseai</p>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="squads.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
